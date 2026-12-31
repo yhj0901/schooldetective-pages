@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>앱 지원 및 자주 묻는 질문 | 수상한 쉬는시간 탐정단</title>
+    <title>앱 지원 및 FAQ | App Support | サポート — SchoolDetective</title>
     <style>
       :root {
         --bg: #fff8e7;
@@ -20,17 +20,47 @@
         padding: 24px 16px 48px;
         background: var(--bg);
         color: var(--ink);
-        font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Hiragino Sans', 'Noto Sans KR', 'Noto Sans JP',
+          -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
         line-height: 1.65;
       }
+      html[lang='ja'] body {
+        font-family: 'Hiragino Sans', 'Yu Gothic', 'Meiryo', 'Noto Sans JP', -apple-system, BlinkMacSystemFont,
+          sans-serif;
+      }
+      code {
+        overflow-wrap: anywhere;
+      }
       .container {
-        max-width: 720px;
+        max-width: 740px;
         margin: 0 auto;
         background: var(--card);
         border: 3px solid var(--ink);
         border-radius: 22px;
-        padding: 28px 24px;
+        padding: 24px;
         box-shadow: 0 6px 0 var(--ink);
+      }
+      .lang-bar {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 6px;
+        margin-bottom: 16px;
+        flex-wrap: wrap;
+      }
+      .lang-btn {
+        border: 2px solid var(--ink);
+        background: #f8fafc;
+        color: var(--ink);
+        border-radius: 999px;
+        padding: 5px 13px;
+        font-size: 0.84rem;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      .lang-btn.active {
+        background: var(--yellow);
+        box-shadow: 0 2px 0 var(--ink);
       }
       .kicker {
         display: inline-block;
@@ -44,7 +74,7 @@
       }
       h1 {
         margin: 0 0 8px;
-        font-size: 1.75rem;
+        font-size: 1.72rem;
       }
       .lead {
         margin: 0 0 22px;
@@ -103,71 +133,252 @@
         justify-content: space-between;
         gap: 8px;
       }
+      [data-lang-section] {
+        display: none;
+      }
+      [data-lang-section].active {
+        display: block;
+      }
     </style>
   </head>
   <body>
     <main class="container">
-      <span class="kicker">초등 문해력·사고력 코믹 추리 앱</span>
-      <h1>수상한 쉬는시간 탐정단 지원 안내</h1>
-      <p class="lead">
-        꼬미 조수와 함께 급식실·문방구·과학실 3개의 학교 사건을 해결하며
-        선후관계·조건소거·행간추론과 초등 핵심 어휘를 재미있게 익히는 무료 교육 앱입니다.
-      </p>
+      <nav class="lang-bar" aria-label="Language Switcher">
+        <span aria-hidden="true">🌐</span>
+        <button type="button" class="lang-btn" data-set-lang="ko">한국어</button>
+        <button type="button" class="lang-btn" data-set-lang="en">English</button>
+        <button type="button" class="lang-btn" data-set-lang="ja">日本語</button>
+      </nav>
 
-      <h2>자주 묻는 질문 (FAQ)</h2>
+      <!-- KOREAN (ko) -->
+      <div data-lang-section="ko" class="active">
+        <span class="kicker">초등 문해력·사고력 100사건 3개 국어 코믹 추리 앱</span>
+        <h1>수상한 쉬는시간 탐정단 지원 안내</h1>
+        <p class="lead">
+          꼬미 조수와 함께 한국어·영어·일본어 3개 국어로 10개 챕터 총 100개의 학교·동네 추리 사건을 해결하며
+          논리 추론과 핵심 어휘 64개를 재미있게 익히는 교육 앱입니다.
+        </p>
 
-      <article class="faq-item">
-        <h3>Q1. 인터넷 연결 없이도 플레이할 수 있나요?</h3>
-        <p>
-          네! 《수상한 쉬는시간 탐정단》은 100% 오프라인으로 동작합니다. 비행기 모드나
-          와이파이가 없는 환경에서도 모든 사건과 탐정 단어 수첩을 그대로 이용할 수 있습니다.
-        </p>
-      </article>
+        <h2>자주 묻는 질문 (FAQ)</h2>
 
-      <article class="faq-item">
-        <h3>Q2. 이용 요금이나 광고가 있나요?</h3>
-        <p>
-          제3자 광고가 전혀 없는 안전한 어린이 교육 앱이며 별도의 회원가입이나 로그인도 필요하지 않습니다.
-          기본 제공 사건은 무료로 즐길 수 있으며, v1.1.0 이상 버전에서 제공되는 전체 100개 사건 영구 해금 패스(1회 구매)는 보호자 확인 후 공식 스토어 결제를 통해 이용할 수 있고 동일 스토어 계정에서 언제든 구매 내역을 복원할 수 있습니다.
-        </p>
-      </article>
+        <article class="faq-item">
+          <h3>Q1. 무료 체험과 100사건 전체 패스 결제는 어떻게 구성되어 있나요?</h3>
+          <p>
+            사건 1~3은 설치 직후 <strong>100% 무료 체험</strong>으로 플레이할 수 있습니다.
+            더 많은 사건을 즐기고 싶으시면 보호자 확인 창을 거쳐 <strong>1회 인앱결제(₩3,000, 월 구독이나 추가 결제 없음)</strong>로
+            사건 4~100과 전체 64개 탐정 단어 수첩을 평생 제한 없이 열 수 있습니다. 광고는 전혀 없습니다.
+          </p>
+        </article>
 
-      <article class="faq-item">
-        <h3>Q3. 아이가 처음부터 다시 플레이하고 싶어해요. 기록은 어떻게 초기화하나요?</h3>
-        <p>
-          홈 화면 오른쪽 위의 <strong>⚙️ 설정</strong> 버튼을 누른 뒤,
-          <strong>[기록 처음부터 초기화 → 초기화]</strong>를 선택하면 배지와 단어 수첩 기록이
-          깔끔하게 초기화됩니다.
-        </p>
-      </article>
+        <article class="faq-item">
+          <h3>Q2. 한국어·영어·일본어 언어 변경은 어디서 하나요?</h3>
+          <p>
+            홈 화면 상단의 <strong>[🌐 한국어 | English | 日本語]</strong> 버튼이나 <strong>[⚙️ 설정 → 언어]</strong>에서
+            터치 한 번으로 언제든 즉시 언어를 전환할 수 있습니다.
+          </p>
+        </article>
 
-      <article class="faq-item">
-        <h3>Q4. 소리를 끄거나 켤 수 있나요?</h3>
-        <p>
-          홈 화면 오른쪽 위의 <strong>🔊 / 🔇</strong> 버튼 또는 <strong>⚙️ 설정</strong> 메뉴에서
-          언제든 효과음을 켜고 끌 수 있습니다.
-        </p>
-      </article>
+        <article class="faq-item">
+          <h3>Q3. 기기를 바꾸거나 앱을 재설치하면 구매 내역을 복원할 수 있나요?</h3>
+          <p>
+            네! 동일한 Google Play 계정 또는 Apple ID로 로그인한 상태에서 홈 화면의
+            <strong>[⚙️ 설정 → 구매 내역 복원]</strong> 또는 <strong>[전체 패스 안내 → 기존 구매 내역 복원하기]</strong>를
+            누르시면 보호자 확인 후 무료로 영구 복원됩니다.
+          </p>
+        </article>
 
-      <h2>문의 및 버그 제보</h2>
-      <div class="contact-box">
-        <p>
-          앱 이용 중 불편한 점이나 오류를 발견하시면 아래 공식 문의 게시판에 기기 기종과 OS 버전을 함께
-          남겨주세요.
-        </p>
-        <p>
-          <strong>문의 게시판:</strong>
-          <a href="https://github.com/yhj0901/schooldetective-pages/issues" target="_blank" rel="noopener noreferrer">수상한 쉬는시간 탐정단 공식 지원 게시판</a>
-        </p>
-        <p>
-          <strong>적용 버전:</strong> v1.0.0 이상 · <strong>패키지/번들 ID:</strong> <code>com.schooldetective.app</code>
-        </p>
+        <article class="faq-item">
+          <h3>Q4. 인터넷 연결 없이도 플레이할 수 있나요? 플레이 기록을 초기화하면 구매도 사라지나요?</h3>
+          <p>
+            최초 결제·복원 이후에는 비행기 모드에서도 <strong>100% 오프라인</strong>으로 모든 100개 사건과 3개 국어 폰트·단어 수첩이 동작합니다.
+            또한 <strong>[⚙️ 설정 → 플레이 기록 초기화]</strong>를 눌러도 구매하신 전체 패스 권한과 선택 언어는 안전하게 유지됩니다.
+          </p>
+        </article>
+
+        <h2>문의 및 버그 제보</h2>
+        <div class="contact-box">
+          <p>
+            앱 이용 중 불편한 점, 결제 복원 문의 또는 오류를 발견하시면 아래 공식 문의 게시판에 기기 기종과 OS 버전을 함께 남겨주세요.
+          </p>
+          <p>
+            <strong>문의 게시판:</strong>
+            <a href="https://github.com/yhj0901/schooldetective-pages/issues" target="_blank" rel="noopener noreferrer">수상한 쉬는시간 탐정단 공식 지원 게시판</a>
+          </p>
+          <p>
+            <strong>앱 버전:</strong> v1.2.0 · <strong>패키지/번들 ID:</strong> <code>com.schooldetective.app</code> · <strong>인앱 상품 ID:</strong> <code>com.schooldetective.app.full_unlock_100</code>
+          </p>
+        </div>
+
+        <footer class="footer">
+          <span>© 2026–2027 수상한 쉬는시간 탐정단 (SchoolDetective)</span>
+          <span><a href="./privacy.html">개인정보처리방침</a></span>
+        </footer>
       </div>
 
-      <footer class="footer">
-        <span>© 2026 수상한 쉬는시간 탐정단 (SchoolDetective)</span>
-        <span><a href="./privacy.html">개인정보처리방침</a></span>
-      </footer>
+      <!-- ENGLISH (en) -->
+      <div data-lang-section="en">
+        <span class="kicker">100 Comic School Mysteries · Trilingual Reading &amp; Logic App</span>
+        <h1>Recess Detective Club — Support &amp; FAQ</h1>
+        <p class="lead">
+          Team up with hamster sidekick Kkomi across 10 chapters and 100 bite-sized school &amp; neighborhood mysteries in English, Korean, and Japanese while mastering logical deduction and 64 detective vocabulary words!
+        </p>
+
+        <h2>Frequently Asked Questions (FAQ)</h2>
+
+        <article class="faq-item">
+          <h3>Q1. How do the free trial and the Full 100-Case Pass work?</h3>
+          <p>
+            Cases 1–3 are <strong>100% free</strong> right after installation—no login required.
+            To unlock Cases 4–100 and the complete 64-word Detective Wordbook forever, a parent can complete a single <strong>one-time In-App Purchase ($2.99 / local currency, no subscription, zero ads)</strong> behind the Parental Gate.
+          </p>
+        </article>
+
+        <article class="faq-item">
+          <h3>Q2. How do I switch between English, Korean, and Japanese?</h3>
+          <p>
+            Tap <strong>[🌐 한국어 | English | 日本語]</strong> right at the top of the Home Screen or open <strong>[⚙️ Settings → Language]</strong> to switch languages in 1 tap anytime!
+          </p>
+        </article>
+
+        <article class="faq-item">
+          <h3>Q3. Can I restore my purchase on a new phone or tablet?</h3>
+          <p>
+            Yes! Sign in with the same Google Play account or Apple Account and tap
+            <strong>[⚙️ Settings → Restore]</strong> or <strong>[Full Pass Sheet → Restore Previous Purchase]</strong> after completing the Parental Gate.
+          </p>
+        </article>
+
+        <article class="faq-item">
+          <h3>Q4. Does it work offline? Does resetting progress erase my purchase?</h3>
+          <p>
+            Once unlocked, all 100 cases, fonts, and the 64-word Wordbook work <strong>100% offline</strong> (great for flights and car rides!).
+            Tapping <strong>[⚙️ Settings → Reset]</strong> only clears solved badges so a sibling can replay—your Full 100-Case Pass and chosen language stay intact.
+          </p>
+        </article>
+
+        <h2>Contact &amp; Bug Reports</h2>
+        <div class="contact-box">
+          <p>
+            Need help with purchase restoration or spotted an issue? Leave a note with your device model and OS version on our official support board:
+          </p>
+          <p>
+            <strong>Support Board:</strong>
+            <a href="https://github.com/yhj0901/schooldetective-pages/issues" target="_blank" rel="noopener noreferrer">Recess Detective Club Official Support (GitHub Issues)</a>
+          </p>
+          <p>
+            <strong>Version:</strong> v1.2.0 · <strong>Package/Bundle ID:</strong> <code>com.schooldetective.app</code> · <strong>IAP Product ID:</strong> <code>com.schooldetective.app.full_unlock_100</code>
+          </p>
+        </div>
+
+        <footer class="footer">
+          <span>© 2026–2027 Recess Detective Club (SchoolDetective)</span>
+          <span><a href="./privacy.html">Privacy Policy</a></span>
+        </footer>
+      </div>
+
+      <!-- JAPANESE (ja) -->
+      <div data-lang-section="ja">
+        <span class="kicker">全100事件・3言語対応コミック推理＆読解力アプリ</span>
+        <h1>ふしぎな休み時間探偵団 サポート＆FAQ</h1>
+        <p class="lead">
+          ハムスター助手のコミと一緒に、日本語・英語・韓国語の3言語で全10章・100件の学校と町のミステリーに挑戦し、論理的思考力と64語の探偵ことばを楽しく身につけられる知育アプリです。
+        </p>
+
+        <h2>よくある質問（FAQ）</h2>
+
+        <article class="faq-item">
+          <h3>Q1. 無料体験と「全100事件パス」の仕組みを教えてください。</h3>
+          <p>
+            インストール後すぐに事件1〜3を<strong>100%無料</strong>で遊べます。
+            事件4〜100と全64語の「探偵ことば手帳」をすべて解放したい場合は、保護者確認ゲートを通過して<strong>1回買い切りのアプリ内課金（¥400／ストア表示価格・月額課金なし・広告ゼロ）</strong>で永久アンロックできます。
+          </p>
+        </article>
+
+        <article class="faq-item">
+          <h3>Q2. 日本語・英語・韓国語の切り替えはどこでできますか？</h3>
+          <p>
+            ホーム画面上部の<strong>［🌐 한국어 | English | 日本語］</strong>ボタン、または<strong>［⚙️ 設定 → ことば（言語）］</strong>からワンタップでいつでも切り替えられます！
+          </p>
+        </article>
+
+        <article class="faq-item">
+          <h3>Q3. 機種変更や再インストール後に購入履歴を復元できますか？</h3>
+          <p>
+            はい！購入した時と同じGoogle PlayアカウントまたはApple IDでサインインした状態で、
+            <strong>［⚙️ 設定 → 購入履歴の復元］</strong>またはパス案内画面の<strong>［購入履歴を復元する］</strong>を押すと、保護者確認後に無料で復元されます。
+          </p>
+        </article>
+
+        <article class="faq-item">
+          <h3>Q4. オフラインでも遊べますか？記録をリセットすると購入も消えますか？</h3>
+          <p>
+            購入・復元後は機内モードなどインターネットがない場所でも<strong>100%オフライン</strong>で全100事件を遊べます。
+            また、<strong>［⚙️ 設定 → プレイ記録のリセット］</strong>を押してもクリア記録だけが初期化され、購入済みのパス権限と言語設定は安全に保たれます。
+          </p>
+        </article>
+
+        <h2>お問い合わせ・不具合のご報告</h2>
+        <div class="contact-box">
+          <p>
+            ご利用中のご質問や購入復元のサポート、不具合のご報告は、お使いの端末名とOSバージョンを添えて公式サポート掲示板までお寄せください。
+          </p>
+          <p>
+            <strong>サポート掲示板：</strong>
+            <a href="https://github.com/yhj0901/schooldetective-pages/issues" target="_blank" rel="noopener noreferrer">ふしぎな休み時間探偵団 公式サポート（GitHub Issues）</a>
+          </p>
+          <p>
+            <strong>バージョン：</strong> v1.2.0 ・ <strong>パッケージ／バンドルID：</strong> <code>com.schooldetective.app</code> ・ <strong>課金商品ID：</strong> <code>com.schooldetective.app.full_unlock_100</code>
+          </p>
+        </div>
+
+        <footer class="footer">
+          <span>© 2026–2027 ふしぎな休み時間探偵団 (SchoolDetective)</span>
+          <span><a href="./privacy.html">プライバシーポリシー</a></span>
+        </footer>
+      </div>
     </main>
+
+    <script>
+      (function () {
+        var STORAGE_KEY = 'schooldetective_docs_lang';
+        function detectLang() {
+          var params = new URLSearchParams(window.location.search);
+          var q = params.get('lang');
+          if (q === 'ko' || q === 'en' || q === 'ja') return q;
+          try {
+            var saved = window.localStorage.getItem(STORAGE_KEY);
+            if (saved === 'ko' || saved === 'en' || saved === 'ja') return saved;
+          } catch (e) {}
+          var raw = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
+          var lower = String(raw).toLowerCase();
+          if (lower.indexOf('ko') === 0) return 'ko';
+          if (lower.indexOf('ja') === 0) return 'ja';
+          return 'en';
+        }
+        function applyLang(lang) {
+          document.documentElement.lang = lang;
+          var sections = document.querySelectorAll('[data-lang-section]');
+          for (var i = 0; i < sections.length; i++) {
+            sections[i].classList.toggle('active', sections[i].getAttribute('data-lang-section') === lang);
+          }
+          var btns = document.querySelectorAll('[data-set-lang]');
+          for (var j = 0; j < btns.length; j++) {
+            var active = btns[j].getAttribute('data-set-lang') === lang;
+            btns[j].classList.toggle('active', active);
+            btns[j].setAttribute('aria-pressed', active ? 'true' : 'false');
+          }
+          try {
+            window.localStorage.setItem(STORAGE_KEY, lang);
+          } catch (e) {}
+        }
+        var btns = document.querySelectorAll('[data-set-lang]');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].addEventListener('click', function () {
+            applyLang(this.getAttribute('data-set-lang'));
+          });
+        }
+        applyLang(detectLang());
+      })();
+    </script>
   </body>
 </html>
